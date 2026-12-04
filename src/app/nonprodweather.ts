@@ -39,6 +39,13 @@ constructor(){
     const jeoCode = this.inputJeoForOneCallSig();
     if(jeoCode && jeoCode.zip.length == 5 ){
       let ocr = ONECALLRESPONSES.find(ocr => ocr.lat  == (Math.round(jeoCode.lat*10000)/10000) && ocr.lon == (Math.round(jeoCode.lon*10000)/10000));      
+      console.log('jeoCode.lat = ' +  jeoCode.lat);
+      console.log('Math.round(jeoCode.lat*10000)/10000) = ' +Math.round(jeoCode.lat*10000)/10000);
+      console.log('ocr.lat = ' + ocr?.lat);
+      console.log('jeoCode.lon = ' +  jeoCode.lon);
+      console.log('Math.round(jeoCode.lon*10000)/10000) = ' +Math.round(jeoCode.lon*10000)/10000);
+      console.log('ocr.lon = ' + ocr?.lon);
+
       if (ocr && ocr.lat == (Math.round(jeoCode.lat*10000)/10000)){ 
         result.set(ocr);
         this.oneCallForSearchResp.set(ocr);   

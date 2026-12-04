@@ -6,27 +6,7 @@ import { initialGeoCode, initialLokation, initialOneCallResponse, initialSearchR
 export abstract class Weather {
 
     constructor() { 
-      /*
-      effect(() => { //200
-        const getFinalOneCallResponseSigSig = this.getFinalOneCallResponse();
-        const getFinalOneCallResponseSig = getFinalOneCallResponseSigSig;
-        const getFinalOneCallResponse = getFinalOneCallResponseSig();
-        if(getFinalOneCallResponse){
-          //console.log(' eff 200 and getFinalOneCallResponse.lat = ' + getFinalOneCallResponse.lat);
-          //this.otherOneCallResponse.set(getFinalOneCallResponse);
-        }        
-      });
       
-      effect(() => { //500
-        const sr = this.getSearchResponse();
-        if(sr){
-          console.log(' **** eff 500 Success sr.lokation.oneCallResponse.lat = ' +sr.lokation.oneCallResponse.lat+ ' and sr.lokation.jeocode.zip = '+ sr.lokation.jeocode.zip);
-        }
-        else {
-          console.log(' **** eff 500 Bummer getSearchResponseis still undefined. ' );
-        }
-      });
-      */
     }
 
     inProgressZipSig:WritableSignal<String | undefined> = signal(undefined);
@@ -35,7 +15,6 @@ export abstract class Weather {
     known:boolean =false;
 
     oneCallForSearchResp: WritableSignal<(OneCallResponse | undefined)> = signal(undefined);
-    //otherOneCallResponse: WritableSignal<(OneCallResponse | undefined)> = signal(undefined);
 
     abstract getJeoCodeByUnKnownZipSig():void;
     abstract getOneCallResponseByJeo():void;
@@ -55,6 +34,7 @@ export abstract class Weather {
         const getFinalOneCallResponse = getFinalOneCallResponseSig();
         if(getFinalOneCallResponse){
           //console.log(' getFocr 600 and getFinalOneCallResponse.lat = ' + getFinalOneCallResponse.lat);
+          //console.log(' getFocr 600 and getFinalOneCallResponse.lon = ' + getFinalOneCallResponse.lon);
           //this.otherOneCallResponse.set(getFinalOneCallResponse);
         }
         return signal(getFinalOneCallResponse);
@@ -97,7 +77,7 @@ export abstract class Weather {
       const oneCallResponse =  this.prOcr(this.getFocr()()); //this.prOcr(this.getFinalOneCallResponse()()) ;
 
       return jeoCode && 
-      oneCallResponse && oneCallResponse.lat == (Math.round(jeoCode.lat*10000)/10000) ?
+      oneCallResponse && this.checkDiff(oneCallResponse.lat , jeoCode.lat) ? //oneCallResponse.lat == (Math.round(jeoCode.lat*10000)/10000) ?
         { lokation: {
             jeocode: jeoCode,
             oneCallResponse: this.fixMainWeatherIconName(oneCallResponse),
@@ -108,6 +88,13 @@ export abstract class Weather {
         success:true} 
         : undefined;
     });
+
+    checkDiff(latA:number, latB:number):boolean{
+      //let result = false;
+      let result =  Math.abs(latA - latB) < 0.1;
+      //console.log('checkDiff = ' + result +' becauase diff = '+Math.abs(latA - latB) + 'because latA = ' + latA + 'and latB = '+latB);
+      return result;
+    }
 
     handleMessageFromServer(mess:string):string {
       //console.log(' We made it to the end. mess = ' + mess);

@@ -48,6 +48,6 @@ describe('Weather', () => {
     //console.log('Testing the abstract service, weather. ');
     let geoCodeSig = service.getJeoCodeByKNOWNZipSig();
     let geoCode = geoCodeSig();
-    expect(geoCode?.name).toEqual('Ravalli County');
+    expect(geoCode?.name).toEqual('Darby');
     });
 });

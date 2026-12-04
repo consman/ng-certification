@@ -32,6 +32,7 @@
 @let searchResponse = searchResponseSig();
 @if(searchResponse && searchResponse.lokation){
   @let lokation = searchResponse.lokation;  
+      
       <app-location                                 
         [lokationSig] = "lokation"
         (onDelete) = "removeLocation($event)"
@@ -39,10 +40,26 @@
         >
       </app-location> 
 }       
+@if(funcSig() == 'localStorage' && lastSearchResponseSig()){
+  @let lokationC = lastSearchResponseSig()?.lokation;
+      <app-location                                 
+        [lokationSig] = "lokationC"
+        (onDelete) = "removeLocation($event)"
+        (onHeadedtoFiveDay) = "handleHeadedtoFiveDay($event)"
+        >
+      </app-location> 
+}
 
 <!--
   <p>This.lastSearchResponseSig()?.lokation?.oneCallResponse?.lat = {{ this.lastSearchResponseSig()?.lokation?.oneCallResponse?.lat}}</p>
   <p>searchResponseSigsSig().length = {{searchResponseSigsSig()?.length}}</p>
+  @let searchResponsesSigsB = searchResponseSigsSig();
+  @if(searchResponsesSigsB &&  searchResponsesSigsB.length > 0 ){
+    @for(searchResponseSig of searchResponsesSigsB; track searchResponseSig()?.lokation.dt){  
+      <span>{{searchResponseSig()?.lokation.jeocode.zip}} </span>
+    }
+  }
+  <span>{{lastSearchResponseSig()?.lokation.jeocode.zip}}</span>
   <p>this.weatherService.getSearchResponse()?.lokation?.oneCallResponse?.lat =  {{this.weatherService.getSearchResponse()?.lokation?.oneCallResponse?.lat}}</p>
-  -->
+-->
 </div>

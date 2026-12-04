@@ -5,13 +5,26 @@ import { FormsModule } from '@angular/forms';
 import { Weather } from '../weather';
 import { Lokation, SearchResponse } from '../funTypes';
 
+const formatter = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Los_Angeles',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  timeZoneName: 'short', // Use 'long' for "Pacific Standard Time"
+});
+
 @Component({
   imports: [FormsModule,Location],//, AsyncPipe],
   selector: 'app-search',
   styleUrl: './search.css',
   templateUrl: './search.html',
 })
+
 export class Search {
+  
 
     weatherService = inject(Weather);
     newZip!: string;
@@ -41,8 +54,8 @@ export class Search {
           const searchResponseSig = this.weatherService.getSearchResponse; //this.searchResponseFromService ; // this.getSearchResponsFromService();
           const searchResponse = searchResponseSig();
           if(searchResponse && searchResponse.lokation && searchResponse.lokation.jeocode 
-            && searchResponse.lokation.jeocode.zip && searchResponse.lokation.jeocode.zip.length ==5 ){
-              //console.log(' - - - - - - eff 009 and the geo.name = '+searchResponse.lokation.jeocode.name);
+            && searchResponse.lokation.jeocode.zip && searchResponse.lokation.jeocode.zip.length ==5 && searchResponse.lokation.oneCallResponse.lat){
+              //console.log(' - - - - - - eff 009 and the geo.name = '+searchResponse.lokation.jeocode.name + ' searchResponse.lokation.oneCallResponse.lat = ' + searchResponse.lokation.oneCallResponse.lat);
               this.lastSearchResponseSig.set(searchResponse);
               //console.log('- - - eff 009 set  '+searchResponse.lokation.jeocode.zip + ' to the lastResponse');
               const func = this.funcSig();
@@ -184,38 +197,44 @@ export class Search {
   loadLocationsFromLocalStorage(): void {
 
     this.funcSig.set('localStorage');
-    let delay = 500;
-    let ind = 0;
-    
+    let delay = 100;
+    let ind = 1;
+    //console.log(' Starting to get the weather for the items in local Storage');
     for (const localStorageKey in localStorage) {
-        delay = delay +800;  
+      
         if (localStorageKey.startsWith('storedZipCode')){  
             const derivedZip =  localStorage.getItem(localStorageKey);             
+            delay = delay +750;  
+            ind = ind + 1;
                         
             if(derivedZip){
               
               setTimeout(()=>{         //TODO remember to deal with this!     
-                //console.log('loadLocationsFromLocalStorage Going for addNewLocation for '+derivedZip);     
+                //console.log('loadLocationsFromLocalStorage Going for addNewLocation for '+derivedZip + ' which is item number ' + ind + ' at '+ formatter.format(new Date()));     
                 this.addNewLocation(derivedZip);  
                 const searchResponse = this.weatherService.getSearchResponse();// this.lastSearchResponseSig();
+                this.searchResponseSigsSig.update(arr => [...(arr || []), signal(searchResponse)]);
+                //console.log('loadLocationsFromLocalStorage Added '+ derivedZip);
+                /*
                 if(searchResponse){
                   this.searchResponseSigsSig.update(arr => [...(arr || []), signal(searchResponse)]);
-                  //console.log('loadLocationsFromLocalStorage Added ' +searchResponse.lokation.jeocode.zip+ ' to the array and ind = ' + ++ind);
+                  console.log('loadLocationsFromLocalStorage Added ' +searchResponse.lokation.jeocode.zip+ ' to the array and ind = ' + ++ind);
                 }
                 else{
-                  //console.log('loadLocationsFromLocalStorage - search Response is still undefined.');
-                }
+                  console.log('loadLocationsFromLocalStorage - search Response is still undefined.');
+                }*/
+
                 this.handleSaved();
                 
-               },delay);             
+              },delay);  
             }
             else{
               //console.log('loadLocationsFromLocalStorage not handling '+ derivedZip+'' + ' locs = ' + this.searchResponseSigsSig + ' locs.length = '+ this.searchResponseSigsSig()?.length + ' ind = ' + ind);              
             }
-        }
-        
-        
+        } 
     }
+      
+
   }
 
 }
