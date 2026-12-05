@@ -25,12 +25,12 @@ describe("Test the Ng-Certification Weather App", () => {
     cy.get("[data-test='searchResultTitle']").should("not.exist");
   });
 
-  it("should provide the 5-day forecast ",()=>{
+  it("should provide the 9-day forecast ",()=>{
     cy.get("[data-test='locationField']").type("93727");
     cy.get("[data-test='searchButton']").click();
     cy.get("[data-test='searchResultTitle']").should("include.text","Fresno");
     cy.get("[data-test='fiveDayForecastLink']").click();
-    cy.get("[data-test='tdForecastItem']").eq(4).should("include.text","day");
+    cy.get("[data-test='tdForecastItem']").eq(8).should("include.text","Wed");
   });
 
   it("should take you back to the main page from the 5-day forecast ",()=>{

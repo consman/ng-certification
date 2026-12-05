@@ -1,4 +1,4 @@
-import {  Component,inject, Signal, signal, WritableSignal} from '@angular/core';
+import {  Component,effect,inject, Signal, signal, WritableSignal} from '@angular/core';
 
 import { ActivatedRoute, Router } from '@angular/router';
 import { Weather } from '../weather';
@@ -21,10 +21,34 @@ export class Fivedayforecast {
   oneCallResponse: WritableSignal<OneCallResponse | undefined> = signal(initialOneCallResponse);
   jeo :Jeocode = initialGeoCode;
   localBcorsSig:WritableSignal<WritableSignal<Lokation | undefined>[]> = signal(new Array<WritableSignal<Lokation>>);
+  //discardFirst = false;
+
   
   constructor(route: ActivatedRoute, private router: Router){ 
     this.zipParam = route.snapshot.paramMap.get('zipcode');
-    this.getDataFromZipParam(this.zipParam);    
+    this.getDataFromZipParam(this.zipParam);  
+    /*
+    effect (()=>{ //987
+      console.log('in effect 987');
+      const ocr = this.oneCallResponse();
+      if(ocr && ocr.data.length > 0 ){
+
+        console.log('in effect 987 in if stmt');
+        //this.targetDaum = lok.oneCallResponse.data[0];
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
+        const targetTimestampMs = ocr.data[0].dt * 1000; 
+        if (targetTimestampMs < startOfToday.getTime()){          
+          this.discardFirst = true;
+          console.log('need to discard first entry! ');
+        }
+        else{
+          console.log('keeping discard first as false. ');
+        }
+        //this.targetDate = new Date(this.targetDaum.dt *1000);
+      }
+     });
+     */
   }
 
   getDataFromZipParam(zp: string | null): void{
@@ -58,6 +82,18 @@ export class Fivedayforecast {
   dashesToSpaces(locationNameWithDashes: string): string {
     let result = '';
     result = result = locationNameWithDashes.replace('-', ' ');
+    return result;
+  }
+
+  getDiscardFirst(ocr:OneCallResponse):boolean{
+    let result =false;
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const targetTimestampMs = ocr.data[0].dt * 1000; 
+    if (targetTimestampMs < startOfToday.getTime()){   
+      result = true;
+    }
+    console.log('discard first = ' + result);
     return result;
   }
 

@@ -76,6 +76,24 @@ describe('Location', () => {
         weather: myweath,
         clouds: 0,
         pop: 0
+      },
+      {
+        dt: 0,
+        sunrise: 0,
+        sunset: 0,
+        moonrise: 0,
+        moonset: 0,
+        moon_phase: 0,
+        temp: myTemp,
+        feels_like: myFeelsLike,
+        pressure: 0,
+        humidity: 0,
+        dew_point: 0,
+        wind_speed: 0,
+        wind_deg: 0,
+        weather: myweath,
+        clouds: 0,
+        pop: 0
       }];
 
       

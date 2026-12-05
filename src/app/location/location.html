@@ -11,19 +11,20 @@
            
         </h3>
         
-        @if(lokation.oneCallResponse.data[0].weather && lokation.oneCallResponse.data[0].weather.length > 0){
-            <h4>Current conditions:  {{lokation.oneCallResponse.data[0].weather[0].main}}</h4>
+        
+        @if(targetDaum && targetDaum.weather && targetDaum.weather.length > 0){
+            <h4>Current conditions:  {{targetDaum.weather[0].main}}</h4>
         }
-        <h4>Temperatures today:</h4>
+        <h4>Temperatures for today, {{targetDate | date: "EEE M/d"  }}:</h4>
         <span>
-            @if(lokation.oneCallResponse.data[0] && lokation.oneCallResponse.data[0].temp.day){ 
-                Current {{lokation.oneCallResponse.data[0].temp.day}}
+            @if(targetDaum && targetDaum.temp.day){ 
+                Current {{targetDaum.temp.day}}
             }
-            @if(lokation.oneCallResponse.data[0].temp && lokation.oneCallResponse.data[0].temp.max){ 
-                - Max {{lokation.oneCallResponse.data[0].temp.max}}
+            @if(targetDaum && targetDaum.temp && targetDaum.temp.max){ 
+                - Max {{targetDaum.temp.max}}
             }
-            @if(lokation.oneCallResponse.data[0].temp && lokation.oneCallResponse.data[0].temp.min){ 
-                - Min {{lokation.oneCallResponse.data[0].temp.min}}
+            @if(targetDaum && targetDaum.temp && targetDaum.temp.min){ 
+                - Min {{targetDaum.temp.min}}
             }
           </span>
       
@@ -37,8 +38,8 @@
         
       </td>
       <td>
-        @if(lokation.oneCallResponse.data[0].weather && lokation.oneCallResponse.data[0].weather.length > 0 && lokation.oneCallResponse.data[0].weather[0].main){ 
-            <img class="iconimg" src="https://www.angulartraining.com/images/weather/{{lokation.oneCallResponse.data[0].weather[0].main }}.png" alt="icon" height="auto" />
+        @if(targetDaum && targetDaum.weather && targetDaum.weather.length > 0 && targetDaum.weather[0].main){ 
+            <img class="iconimg" src="https://www.angulartraining.com/images/weather/{{targetDaum.weather[0].main }}.png" alt="icon" height="auto" />
         }        
         <span data-test="closeSearchResult" class="close" (click)="handleClose()" 
         class="close">X</span>        
