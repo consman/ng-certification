@@ -4,7 +4,7 @@ describe("Test the Ng-Certification Weather App", () => {
   });
 
   it("Shows the title on the home page.",()=>{
-    cy.title().should("eq","ng-certification app is running!");
+    cy.title().should("eq","weather app is running!");
   });
 
   it("Have title in the first box of Add a location",()=>{

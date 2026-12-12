@@ -24,21 +24,21 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'ng-certification' title`, () => {
+  it(`should have the 'weather' title`, () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    expect(app.title()).toEqual('ng-certification app is running!');
+    expect(app.title()).toEqual('weather app is running!');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    //expect(compiled.querySelector('h1')?.textContent).toContain('Hello, ng-certification');
+    //expect(compiled.querySelector('h1')?.textContent).toContain('Hello, weather');
     if (null != compiled 
         && null != compiled.querySelector('title') 
         && null != compiled.querySelector('title')?.textContent){
-      expect(compiled.querySelector('title')?.textContent).toContain('ng-certification app is running!');
+      expect(compiled.querySelector('title')?.textContent).toContain('weather app is running!');
     }
   });
   

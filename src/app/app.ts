@@ -9,7 +9,7 @@ import { environment } from '../environments/environment';
   templateUrl: './app.html',
 })
 export class App {
-   readonly title = signal('ng-certification app is running!');
+   readonly title = signal('weather app is running!');
   constructor() {
     //console.log('environment.production = ' + environment.production);
   }
